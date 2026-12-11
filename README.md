@@ -75,7 +75,7 @@ Unloaded (output capacitance is probe plus breadboard, and the transistors own c
 
 ![Bode, unloaded](measurements/bode_unloaded.jpg)
 
-The −3 dB point is ≈ 107 kHz, which with Rout ≈ 27 kΩ implies ≈ 55 pF of total output capacitance. Between 100 kHz and 600 kHz the roll-off is steeper than a single pole, and above ≈ 1 MHz it is shallower than −20 dB/decade (i didn't investigate that..). Over 3–20 MHz, f × |A\_v| ≈ 60–100 MHz, consistent with gm / (2π · 55 pF) ≈ 100 MHz.
+The −3 dB point is ≈ 107 kHz, which with Rout ≈ 27 kΩ implies ≈ 55 pF of total output capacitance. Between 100 kHz and 600 kHz the roll-off is steeper than a single pole, and above 1 MHz the output is comparable to the noise floor and possibly to direct feedthrough from the input, so those points are unreliable.
 
 With 1 nF from the output to ground (swamps the parasitics):
 
@@ -110,7 +110,7 @@ Vo2 logged DC-coupled for ≈ 12 minutes (50 s/div):
 |![Drift without degeneration](measurements/drift_no_degeneration.jpg)|![Drift with degeneration](measurements/drift_with_degeneration.jpg)|
 |≈ 0.9 Vpp wander|≈ 0.25 Vpp wander|
 
-The residual ≈ 0.25 Vpp corresponds to ≈ 0.2 mV at the input, equivalent to roughly 0.1 °C of temperature difference between Q1 and Q2 (V\_BE changes ≈ −2 mV/°C). With both inputs at 0 V, Vo2 sits near 8.4–8.7 V, close to the upper rail: a few millivolts of input-referred offset multiplied by a gain of ≈ 10³ is enough to push an open-loop OTA output off-centre. This is why OTAs are normally used with feedback.
+The residual ≈ 0.25 Vpp corresponds to ≈ 0.2 mV at the input, equivalent to roughly 0.1 °C of temperature difference between Q1 and Q2 (V\_BE changes ≈ −2 mV/°C). With both inputs at 0 V, Vo2 sits near 8.4–8.7 V, close to the upper rail: With perfectly matched transistors it would sit at Vo1 ≈ V+ − V_EB ≈ 9.4 V, so the  1 V difference corresponds to only about 1 mV of input-referred offset. With a gain of 1000, the open-loop operating point is set by millivolt-level mismatches, which is why OTAs are normally used with feedback.
 
 ## first build failure
 

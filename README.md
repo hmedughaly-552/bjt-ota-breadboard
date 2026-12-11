@@ -9,14 +9,14 @@ I investigated the use of a single ended output differential amplifier with a cu
 |Parameter|Measured|Expected / reference|Method|
 |-|-|-|-|
 |Tail current|1.66 mA|1.64 mA (hand calc)|Voltage across R9 (Q6 emitter resistor) ÷ 1 kΩ|
-|Differential gain, 1 kHz, unloaded|≈ 1.0 × 10³ (≈ 60 dB)|≈ 2 × 10³ (LTspice default models)|1 kHz, ≈ 1 mVpp in|
+|Differential gain, 1 kHz, unloaded| 1.0 × 10³ ( 60 dB)| 2 × 10³ (LTspice default models)|1 kHz,  1 mVpp in|
 |Transconductance gm|36 – 39 mS|32 mS (I_tail / 2V_T)|Loaded gain; 1 nF pole|
 |Output resistance Rout|26 – 28 kΩ|–|Loaded gain; 1 nF pole|
-|Effective Early voltage (NPN ‖ PNP)|≈ 22 V (≈ 45 V each if equal)|≈ 54 V (LTspice defaults: = 100 V NPN, = 120 V PNP)|Rout × I\_C|
+|Effective Early voltage (NPN ‖ PNP)|≈ 22 V ( 45 V each if equal)|≈ 54 V (LTspice defaults: = 100 V NPN, = 120 V PNP)|Rout × I\_C|
 |−3 dB bandwidth, unloaded|≈ 107 kHz (≈ 55 pF total output capacitance)|–|Point-by-point sweep|
 |−3 dB bandwidth, 1 nF on output|≈ 5.4 kHz; unity-gain ≈ 5.5 MHz|gm / 2πC|Point-by-point sweep|
 |CMRR at 1 kHz|≈ 93 dB (± 3 dB, noise-limited)|–|5 Vpp common-mode drive|
-|DC wander of Vo2 over ≈ 12 min|≈ 0.9 Vpp (no degeneration) → ≈ 0.25 Vpp (1 kΩ degeneration)|–|DC-coupled scope capture|
+|DC wander of Vo2 over  12 min| 0.9 Vpp (no degeneration) →  0.25 Vpp (1 kΩ degeneration)|–|DC-coupled scope capture|
 
 All values are read from oscilloscope captures at room temperature and carry roughly ±10 % uncertainty unless stated.
 

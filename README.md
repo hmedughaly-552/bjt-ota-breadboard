@@ -110,19 +110,18 @@ Vo2 logged DC-coupled for ≈ 12 minutes (50 s/div):
 |![Drift without degeneration](measurements/drift_no_degeneration.jpg)|![Drift with degeneration](measurements/drift_with_degeneration.jpg)|
 |≈ 0.9 Vpp wander|≈ 0.25 Vpp wander|
 
-The residual ≈ 0.25 Vpp corresponds to ≈ 0.2 mV at the input, equivalent to roughly 0.1 °C of temperature difference between Q1 and Q2 (V\_BE changes ≈ −2 mV/°C). With both inputs at 0 V, Vo2 sits near 8.4–8.7 V, close to the upper rail: With perfectly matched transistors it would sit at Vo1 ≈ V+ − V_EB ≈ 9.4 V, so the  1 V difference corresponds to only about 1 mV of input-referred offset. With a gain of 1000, the open-loop operating point is set by millivolt-level mismatches, which is why OTAs are normally used with feedback.
+The residual  0.25 Vpp corresponds to about 0.2 mV at the input, equivalent to roughly 0.1 °C of temperature difference between Q1 and Q2 (V\_BE changes ~ −2 mV/°C). With both inputs at 0 V, Vo2 sits near 8.4–8.7 V, close to the upper rail: With perfectly matched transistors it would sit at Vo1 = V+ − V_EB = 9.4 V, so the  1 V difference corresponds to only about 1 mV of input-referred offset. With a gain of 1000, the open-loop operating point is set by millivolt-level mismatches, which is why OTAs are normally used with feedback.
 
 ## first build failure
 
-**Thermal creep in the tail mirror.** I first built the tail mirror without emitter resistors, for a 2 mA tail current. Over several minutes the tail current crept from 2 mA to over 4 mA and Vo2 drifted erratically. It took me a while to find the cause: Q6 dissipates about 19 mW with ≈ 9 V across it, so its V_BE falls (≈ −2 mV/°C) while Q5, which dissipates almost nothing, stays cool, and the mismatch raises the current further. With 1 kΩ emitter resistors on Q5 and Q6 (negative feedback), the tail current stayed flat at ≈ 1.66 mA.
+**Thermal creep in the tail mirror.** I first built the tail mirror without emitter resistors, for a 2 mA tail current. Over several minutes the tail current crept from 2 mA to over 4 mA and Vo2 drifted erratically. It took me a while to find the cause: Q6 dissipates about 19 mW with  9 V across it, so its V_BE falls (about −2 mV/°C) while Q5, which dissipates almost nothing, stays cool, and the mismatch raises the current further. With 1 kΩ emitter resistors on Q5 and Q6 (negative feedback), the tail current stayed flat at ≈ 1.66 mA.
 
 
 
 
 ## Next steps
 
-1. The output node is sitting at about 8.4V giving much headroom for the negative swing and only a little for the positive one. Therefore, i will soon add a DC servo (integrator from the output back to Q1's base) and measure its effect on offset.
-2. Design a two-stage Miller-compensated OTA.
+Design a two-stage Miller-compensated OTA.
 
 ## Repository layout
 
